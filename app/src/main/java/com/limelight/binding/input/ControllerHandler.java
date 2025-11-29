@@ -2577,6 +2577,7 @@ public class ControllerHandler implements InputManager.InputDeviceListener, UsbD
         }
 
         switch (keyCode) {
+        case KeyEvent.KEYCODE_BACK:
         case KeyEvent.KEYCODE_BUTTON_MODE:
             context.hasMode = true;
             context.inputMap |= ControllerPacket.SPECIAL_BUTTON_FLAG;
@@ -2588,7 +2589,6 @@ public class ControllerHandler implements InputManager.InputDeviceListener, UsbD
             }
             context.inputMap |= ControllerPacket.PLAY_FLAG;
             break;
-        case KeyEvent.KEYCODE_BACK:
         case KeyEvent.KEYCODE_BUTTON_SELECT:
             context.hasSelect = true;
             context.inputMap |= ControllerPacket.BACK_FLAG;
