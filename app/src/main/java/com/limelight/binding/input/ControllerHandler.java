@@ -787,7 +787,7 @@ public class ControllerHandler implements InputManager.InputDeviceListener, UsbD
         // Detect if the gamepad has Mode and Select buttons according to the Android key layouts.
         // We do this first because other codepaths below may override these defaults.
         boolean[] buttons = dev.hasKeys(KeyEvent.KEYCODE_BUTTON_MODE, KeyEvent.KEYCODE_BUTTON_SELECT, KeyEvent.KEYCODE_BACK, 0);
-        context.hasMode = buttons[0];
+        context.hasMode = buttons[0] || (buttons[3] && prefConfig.gamepadBackAsMode);
         context.hasSelect = buttons[1] || buttons[2];
 
         context.touchpadXRange = dev.getMotionRange(MotionEvent.AXIS_X, InputDevice.SOURCE_TOUCHPAD);
@@ -1315,6 +1315,13 @@ public class ControllerHandler implements InputManager.InputDeviceListener, UsbD
             if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
                 return REMAP_IGNORE;
             }
+        }
+
+        // Remap back button for mode
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+          if (prefConfig.gamepadBackAsMode) {
+            return KeyEvent.KEYCODE_BUTTON_MODE;
+          }
         }
 
         // If we know this gamepad has a share button and receive an unmapped
@@ -2982,6 +2989,7 @@ public class ControllerHandler implements InputManager.InputDeviceListener, UsbD
         public boolean isNonStandardXboxBtController;
         public boolean isServal;
         public boolean backIsStart;
+        public boolean backIsMode;
         public boolean modeIsSelect;
         public boolean searchIsMode;
         public boolean ignoreBack;
